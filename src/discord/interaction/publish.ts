@@ -1,10 +1,6 @@
 import {
 	ApplicationCommandTypes,
-	CompleteDesiredProperties,
 	CreateApplicationCommand,
-	DesiredPropertiesBehavior,
-	Interaction,
-	SetupDesiredProps,
 } from "@discordeno/bot";
 import { bot } from "../bot.ts";
 
