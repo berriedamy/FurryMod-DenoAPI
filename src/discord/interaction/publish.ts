@@ -19,29 +19,8 @@ await bot.rest.createGuildApplicationCommand(
 );
 
 export async function doPublish(
-	interaction: SetupDesiredProps<
-		Interaction,
-		CompleteDesiredProperties<{
-			user: {
-				id: true;
-				username: true;
-			};
-			channel: {
-				name: true;
-			};
-			interaction: {
-				id: true;
-				type: true;
-				data: true;
-				token: true;
-				member: true;
-			};
-			member: {
-				permissions: true;
-			};
-		}>,
-		DesiredPropertiesBehavior.RemoveKey
-	>
+	// jank but better than copying that long ass type
+	interaction: Parameters<Required<typeof bot.events>['interactionCreate']>[0]
 ) {
 	const permissions = interaction.member?.permissions;
 	if (!permissions)
